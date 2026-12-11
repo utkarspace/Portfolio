@@ -223,6 +223,7 @@
   }
   @media (prefers-reduced-motion: reduce) { .lw, .story-step, .story-step > *, .traj-item, [data-ann] { opacity: 1 !important; transform: none !important; filter: none !important; transition: none; } }
   @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } [data-slide].on { animation: none; } #orbits { display: none; } }
+.field-grid{grid-template-columns:repeat(3,minmax(0,1fr))}@media (max-width:640px){.field-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:380px){.field-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -410,8 +411,8 @@ function aboutHTML() {
         "</article>").join("") +
       "</div></div></section>" : "") +
     "<section>" +
-    (C.field.length ? '<h2 class="h2">In the field</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:var(--space-6) var(--space-4);margin-bottom:var(--space-8)">' +
-      C.field.map((f, i) => '<figure data-par="' + [0.05, -0.04, 0.07, -0.03][i % 4] + '" style="margin:0;will-change:transform"><img class="plate figimg" src="' + e(f.src) + '" alt="' + e(f.caption) + '" loading="lazy" style="aspect-ratio:3/4;object-fit:cover"><figcaption>' + e(f.caption) + "</figcaption></figure>").join("") + "</div>" : "") +
+    (C.field.length ? '<h2 class="h2">In the field</h2><div class="field-grid" style="display:grid;gap:var(--space-6) var(--space-4);margin-bottom:var(--space-8)">' +
+      C.field.map((f, i) => '<figure data-par="' + [0.05, -0.04, 0.07, -0.03][i % 4] + '" style="margin:0;will-change:transform"><img class="plate figimg" src="' + e(f.src) + '" alt="' + e(f.caption) + '" loading="lazy" style="aspect-ratio:3/4;object-fit:cover;object-position:' + e(f.pos || "center") + '"><figcaption>' + e(f.caption) + "</figcaption></figure>").join("") + "</div>" : "") +
     '<h2 class="h2" style="margin-bottom:var(--space-2)">Trajectory</h2>' +
     '<p class="text-muted" style="font-size:14px;margin:0 0 var(--space-6)">From a formula-student chassis to rocket engines.</p>' +
     '<div class="traj-wrap"><div id="traj" style="position:relative;padding-left:40px;margin-bottom:var(--space-8)">' +
