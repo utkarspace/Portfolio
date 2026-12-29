@@ -5,7 +5,7 @@
     "name": "Utkarsh",
     "tagline": "Scientist / Engineer ‘SC’ at the Indian Space Research Organization — engine development, transients and the joining technologies behind the propulsion systems",
     "portrait": "assets/portrait.jpg",
-    "showPortrait": true,
+    "showPortrait": false,
     "email": "utkarshcri7@gmail.com",
     "linkedin": "https://linkedin.com/in/utkarspace",
     "linkedinLabel": "linkedin.com/in/utkarspace",

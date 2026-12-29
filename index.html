@@ -309,8 +309,7 @@ function renderChrome() {
       '<div style="display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-3);font-size:13px">' +
         (s.linkedin ? '<a href="' + e(s.linkedin) + '" target="_blank" rel="noreferrer">' + e(s.linkedinLabel || s.linkedin) + "</a>" : "") +
         (s.researchgate ? '<span class="text-muted">·</span><a href="' + e(s.researchgate) + '" target="_blank" rel="noreferrer">ResearchGate</a>' : "") +
-      "</div></div>" +
-    (s.showPortrait && s.portrait ? '<img class="plate" src="' + e(s.portrait) + '" alt="Portrait of ' + e(s.name) + '" style="width:180px;height:200px;object-fit:cover;border-radius:var(--radius-sm)">' : "");
+      "</div></div>";
 
   document.getElementById("figures").innerHTML = (C.figures || []).map((f) =>
     "<div><p data-count=\"" + e(f.value) + "\" style=\"font-family:var(--font-heading);font-size:34px;line-height:1;margin:0 0 4px;font-feature-settings:'tnum';font-weight:400\">" + e(f.value) + "</p>" +
@@ -1049,7 +1048,7 @@ function orbits() {
     if (img) { const r = img.getBoundingClientRect(), hr = hdr.getBoundingClientRect(); cx = (r.left - hr.left + r.width / 2) * d; cy = (r.top - hr.top + r.height / 2) * d; }
     const R = Math.min(190 * d, w * .3);
     ctx.lineWidth = d * .9;
-    for (let k = 0; k < 3; k++) {
+    if (img || w / d >= 900) for (let k = 0; k < 3; k++) {
       ctx.save(); ctx.translate(cx, cy); ctx.rotate(k * Math.PI / 3 + t * .04 * (k % 2 ? 1 : -1));
       ctx.strokeStyle = "rgba(182,130,53,.28)"; ctx.beginPath(); ctx.ellipse(0, 0, R, R * .36, 0, 0, 6.2832); ctx.stroke();
       const ang = t * (.32 + k * .09) + k * 2.1, px = Math.cos(ang) * R, py = Math.sin(ang) * R * .36;
