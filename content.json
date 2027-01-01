@@ -530,6 +530,77 @@
   },
   "albums": [
     {
+      "id": "buku-hom-hom-kore",
+      "title": "Buku Hom Hom Kore",
+      "released": "January 2027",
+      "place": "IIT Guwahati · Assam",
+      "intro": "The Brahmaputra basin is home to a remarkable variety of birds. Most of the frames in this album were made at IIT Guwahati, where I spent three days for the ISME conference.\n\nThe 700-acre campus on the north bank of the river is full of lush greenery, lively lakes and an amazing biodiversity. Between sessions there was always something to watch: a kingfisher waiting over the water, jacanas stepping across the weeds, orioles flashing gold through the trees.\n\nThe title borrows from Buku Hom Hom Kore, the classic 1963 Assamese song from the film Maniram Dewan, written, composed and sung by [Dr. Bhupen Hazarika](https://www.google.com/search?kgmid=%2Fm%2F0bwtxn&q=Buku+Hom+Hom+bhupen+hazarika).",
+      "cover": "assets/buku/DSC_2396.jpg",
+      "items": [
+        {
+          "src": "assets/buku/UTK_1816.jpg",
+          "caption": "The Brahmaputra from the air, braiding around its sandbars"
+        },
+        {
+          "src": "assets/buku/DSC_1855.jpg",
+          "caption": "A shrike reaching for berries"
+        },
+        {
+          "src": "assets/buku/DSC_1920.jpg",
+          "caption": "Black Heart"
+        },
+        {
+          "src": "assets/buku/DSC_2279.jpg",
+          "caption": "Dusk on the Brahmaputra at Guwahati, the bridge lit up"
+        },
+        {
+          "src": "assets/buku/DSC_2321.jpg",
+          "caption": "Rose-ringed parakeet in a bare tree"
+        },
+        {
+          "src": "assets/buku/DSC_2344.jpg",
+          "caption": "Black-rumped flameback at a split trunk"
+        },
+        {
+          "src": "assets/buku/DSC_2354.jpg",
+          "caption": "Lineated barbet in the canopy"
+        },
+        {
+          "src": "assets/buku/DSC_2396.jpg",
+          "caption": "Common kingfisher on a looping branch"
+        },
+        {
+          "src": "assets/buku/DSC_2459.jpg",
+          "caption": "Black-hooded oriole in flight"
+        },
+        {
+          "src": "assets/buku/DSC_2482.jpg",
+          "caption": "Citrine wagtail on a lotus stalk"
+        },
+        {
+          "src": "assets/buku/DSC_2493.jpg",
+          "caption": "Water lilies in the low sun"
+        },
+        {
+          "src": "assets/buku/DSC_2501.jpg",
+          "caption": "Bronze-winged jacana wading through the weeds"
+        },
+        {
+          "src": "assets/buku/DSC_2504.jpg",
+          "caption": "Bronze-winged jacana lifting off, toes trailing"
+        },
+        {
+          "src": "assets/buku/DSC_2518.jpg",
+          "caption": "Indian pond heron, soaked after a dive"
+        }
+      ],
+      "song": {
+        "youtube": "Q3b0NOhk9OU",
+        "start": 30,
+        "label": "Listen to Buku Hom Hom Kore"
+      }
+    },
+    {
       "id": "regolith",
       "title": "Regolith",
       "released": "November 2026",

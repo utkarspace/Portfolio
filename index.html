@@ -640,6 +640,20 @@ function cageSVG() {
   return '<svg class="egrets" viewBox="0 0 340 250" role="img" aria-label="Line drawing of a bird in a hanging cage; the bars break and it flies free" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">' +
     '<path class="eg-water" d="M40 8 C110 3 200 12 320 5" opacity=".8"/>' + cage + feathers + bird + '</svg>';
 }
+function songHTML(g) {
+  return '<div class="song" data-yt="' + e(g.youtube) + '" data-start="' + (g.start || 0) + '" data-end="' + (g.length ? (g.start || 0) + g.length : "") + '" style="margin:var(--space-5) 0 0">' +
+    '<button type="button" class="btn btn-primary song-play" style="height:auto;padding:12px 22px 12px 12px;font-size:17px;gap:12px;display:inline-flex;align-items:center;border-radius:999px;box-shadow:var(--shadow-md);background:var(--color-accent-700);border-color:var(--color-accent-700);color:#fffdf8">' +
+    '<span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:#fffdf8;color:var(--color-accent-700)"><svg width="16" height="16" viewBox="0 0 12 12"><path d="M3 1.5 L10.5 6 L3 10.5 Z" fill="currentColor"/></svg></span>' +
+    '<span style="display:flex;flex-direction:column;align-items:flex-start;line-height:1.2"><span>' + e(g.label || "Play the song") + '</span><span style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.85">Bhupen Hazarika · 1963</span></span></button></div>';
+}
+document.addEventListener("click", (ev) => {
+  const b = ev.target.closest(".song-play, .song-stop"); if (!b) return;
+  const box = b.closest(".song"), id = box.dataset.yt, st = box.dataset.start, en = box.dataset.end;
+  if (b.classList.contains("song-stop")) { box.innerHTML = box.dataset.btn; return; }
+  box.dataset.btn = box.innerHTML;
+  box.innerHTML = '<div style="display:flex;align-items:flex-start;gap:var(--space-2)"><iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?start=' + st + (en ? '&end=' + en : '') + '&autoplay=1&rel=0&modestbranding=1" title="Buku Hom Hom Kore, song player" width="320" height="180" style="border:0;max-width:100%;border-radius:var(--radius-sm)" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>' +
+    '<button type="button" class="btn song-stop" aria-label="Close the song player" style="height:auto;padding:4px 10px;font-size:13px">✕</button></div>';
+});
 function albumHTML() {
   const a = album;
   return '<section style="position:relative">' +
@@ -647,7 +661,7 @@ function albumHTML() {
     '<p class="kicker">Album · ' + e(a.released) + '</p>' +
     '<h1 style="font-size:clamp(44px,7.5vw,92px);font-weight:400;line-height:.98;text-wrap:balance;letter-spacing:-.02em;margin:0 0 var(--space-4)">' + e(a.title) + '<span class="rule"></span></h1>' +
     '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-6) var(--space-8);margin:0 0 var(--space-8)">' +
-      '<div style="flex:1 1 380px;min-width:0;font-size:16px;line-height:1.75;text-wrap:pretty">' + a.intro.split(/\n\s*\n/).map((p) => '<p style="margin:0 0 var(--space-3)">' + e(p) + '</p>').join("") + '</div>' +
+      '<div class="album-intro" style="flex:1 1 380px;min-width:0;font-size:16px;line-height:1.75;text-wrap:pretty' + (a.song ? ';max-width:40em' : '') + '">' + a.intro.split(/\n\s*\n/).map((p) => '<p style="margin:0 0 var(--space-3)">' + e(p).replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noreferrer">$1</a>') + '</p>').join("") + (a.song ? songHTML(a.song) : "") + '</div>' +
       (a.id === "morning-feathers" ? cageSVG() : a.id === "flamingo" ? egretSVG() : "") +
     '</div>' +
     '<div style="column-width:220px;column-count:3;column-gap:var(--space-6)">' +
@@ -675,6 +689,7 @@ function birds(on) {
   size(); if (!cv._r) { cv._r = 1; addEventListener("resize", size); }
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (album && album.id === "regolith") return albumOrbits(cv, ctx, d, reduce);
+  if (album && album.id === "buku-hom-hom-kore") return albumRiver(cv, ctx, d, reduce);
   const flocks = [];
   const spawn = (initial) => {
     const W = innerWidth, H = innerHeight, depth = .45 + Math.random() * .75, n = 3 + Math.floor(Math.random() * 6);
@@ -705,6 +720,67 @@ function birds(on) {
       for (const b of f.birds) draw(b, f.x + b.dx, f.y + b.dy + Math.sin(t * .6 + b.ph) * 2, f.s, reduce ? 0 : t, ink, gold);
     }
     for (let i = flocks.length - 1; i >= 0; i--) if (flocks[i].x > innerWidth + 260) { flocks.splice(i, 1); spawn(false); }
+    if (!reduce) birdRAF = requestAnimationFrame(frame);
+  };
+  birdRAF = requestAnimationFrame(frame);
+}
+
+function albumRiver(cv, ctx, d, reduce) {
+  const CH = [[-.55, .0041, .4, .26], [.02, .0029, 2.2, .3], [.52, .0047, 4.1, .24]];
+  const drops = Array.from({ length: 110 }, () => ({ o: (Math.random() * 2 - 1) * .9, y: Math.random(), v: 17 + Math.random() * 23, L: 10 + Math.random() * 22 }));
+  let ink = "", gold = "", cnt = 0, last = performance.now(), W = 0, z = null;
+  const ss = (v, a, b) => { const t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const zone = () => {
+    const a = document.querySelector(".album-intro"), h = document.querySelector("#main h1");
+    if (!a) return null;
+    const r1 = a.getBoundingClientRect(); let top = r1.top, R = r1.right;
+    if (h) { const rg = document.createRange(); rg.selectNodeContents(h); const r2 = rg.getBoundingClientRect(); top = Math.min(top, r2.top); R = Math.max(R, r2.right); }
+    return { top: top + scrollY - 30, bot: r1.bottom + scrollY + 30, R: R };
+  };
+  const geo = (y) => {
+    const Y = y + scrollY, w = z ? ss(Y, z.top - 280, z.top) * (1 - ss(Y, z.bot, z.bot + 280)) : 0;
+    const c0 = W * .5 + W * .2 * Math.sin(Y * .0019 + .6) + W * .06 * Math.sin(Y * .0061 + 2), h = W * (.11 + .035 * Math.sin(Y * .0033 + 1)) * (1 - .3 * w);
+    return [c0 + w * Math.max(0, (z ? z.R : 0) + h + 28 - c0), h];
+  };
+  const line = (H, off, a, col, lw) => { ctx.globalAlpha = a; ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath();
+    for (let y = -10; y <= H + 10; y += 8) { const [c, h] = geo(y), x = c + h * (typeof off === "function" ? off(y + scrollY) : off); y < 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); } ctx.stroke(); };
+  const tree = (x0, yb) => {
+    ctx.globalAlpha = .4; ctx.strokeStyle = ink; ctx.lineWidth = 1.1; ctx.beginPath();
+    ctx.moveTo(x0, yb); ctx.quadraticCurveTo(x0 + 3, yb - 40, x0 - 2, yb - 74);
+    ctx.moveTo(x0 + 1, yb - 44); ctx.quadraticCurveTo(x0 - 14, yb - 50, x0 - 34, yb - 56);
+    ctx.moveTo(x0, yb - 58); ctx.quadraticCurveTo(x0 + 14, yb - 66, x0 + 26, yb - 80);
+    ctx.moveTo(x0 - 14, yb); ctx.lineTo(x0 + 14, yb); ctx.stroke();
+    ctx.globalAlpha = .28; ctx.beginPath();
+    for (const [cx, cy, r] of [[x0 - 4, yb - 96, 24], [x0 - 26, yb - 84, 17], [x0 + 20, yb - 90, 19], [x0 + 4, yb - 116, 16]]) { ctx.moveTo(cx + r, cy); ctx.arc(cx, cy, r, 0, 6.283); }
+    ctx.stroke();
+    const bx = x0 - 30, by = yb - 63;
+    ctx.globalAlpha = .7; ctx.strokeStyle = ink; ctx.lineWidth = 1.1; ctx.beginPath();
+    ctx.ellipse(bx + 3, by, 9, 6, -.15, 0, 6.283); ctx.moveTo(bx - 3.8, by - 7); ctx.arc(bx - 8, by - 7, 4.2, 0, 6.283);
+    ctx.moveTo(bx + 11, by + 2); ctx.lineTo(bx + 21, by + 8); ctx.moveTo(bx + 1, by + 6); ctx.lineTo(bx + 1, by + 8); ctx.moveTo(bx + 5, by + 6); ctx.lineTo(bx + 5, by + 8); ctx.stroke();
+    ctx.fillStyle = ink; ctx.beginPath(); ctx.arc(bx - 9.2, by - 7.8, .9, 0, 6.283); ctx.fill();
+    ctx.strokeStyle = gold; ctx.beginPath(); ctx.moveTo(bx - 12, by - 8); ctx.lineTo(bx - 18, by - 7); ctx.lineTo(bx - 12, by - 5.6); ctx.stroke();
+  };
+  const frame = (now) => {
+    if (cnt++ % 60 === 0) { const cs = getComputedStyle(document.documentElement); ink = cs.getPropertyValue("--color-text").trim() || "#201f1d"; gold = cs.getPropertyValue("--color-accent").trim() || "#b68235"; }
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    W = innerWidth; const H = innerHeight; z = zone();
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    ctx.save(); ctx.scale(d, d); ctx.lineCap = "round"; ctx.lineJoin = "round";
+    ctx.globalAlpha = .07; ctx.fillStyle = gold; ctx.beginPath();
+    for (let y = -10; y <= H + 10; y += 8) { const [c, h] = geo(y); y < 0 ? ctx.moveTo(c - h, y) : ctx.lineTo(c - h, y); }
+    for (let y = H + 10; y >= -10; y -= 8) { const [c, h] = geo(y); ctx.lineTo(c + h, y); }
+    ctx.closePath(); ctx.fill();
+    line(H, -1.45, .08, ink, 1); line(H, 1.45, .08, ink, 1);
+    line(H, -1, .24, ink, 1.1); line(H, 1, .24, ink, 1.1);
+    for (const [b, f, ph, amp] of CH) line(H, (Y) => Math.max(-.86, Math.min(.86, b + amp * Math.sin(Y * f + ph))), .16, gold, 1);
+    ctx.strokeStyle = gold; ctx.lineWidth = 1.2;
+    for (const p of drops) {
+      if (!reduce) { p.y += p.v * dt / H; if (p.y > 1.05) { p.y = -.05; p.o = (Math.random() * 2 - 1) * .9; } }
+      const y0 = p.y * H, [c0, h0] = geo(y0), [c1, h1] = geo(y0 + p.L);
+      ctx.globalAlpha = .22 + .3 * (1 - Math.abs(p.o)); ctx.beginPath(); ctx.moveTo(c0 + h0 * p.o, y0); ctx.lineTo(c1 + h1 * p.o, y0 + p.L); ctx.stroke();
+    }
+    if (z) { const y = (z.top + z.bot) / 2 - scrollY + 70, [c, h] = geo(y), x0 = c + h + 48; if (x0 + 46 < W && y > -40 && y < H + 160) tree(x0, y); }
+    ctx.restore();
     if (!reduce) birdRAF = requestAnimationFrame(frame);
   };
   birdRAF = requestAnimationFrame(frame);
