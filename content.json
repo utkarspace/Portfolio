@@ -530,11 +530,11 @@
   },
   "albums": [
     {
-      "id": "buku-hom-hom-kore",
-      "title": "Buku Hom Hom Kore",
+      "id": "pravati-pokhiya-kiya-gaye",
+      "title": "Pravati Pokhiya Kiya Gaye",
       "released": "January 2027",
       "place": "IIT Guwahati · Assam",
-      "intro": "The Brahmaputra basin is home to a remarkable variety of birds. Most of the frames in this album were made at IIT Guwahati, where I spent three days for the ISME conference.\n\nThe 700-acre campus on the north bank of the river is full of lush greenery, lively lakes and an amazing biodiversity. Between sessions there was always something to watch: a kingfisher waiting over the water, jacanas stepping across the weeds, orioles flashing gold through the trees.\n\nThe title borrows from Buku Hom Hom Kore, the classic 1963 Assamese song from the film Maniram Dewan, written, composed and sung by [Dr. Bhupen Hazarika](https://www.google.com/search?kgmid=%2Fm%2F0bwtxn&q=Buku+Hom+Hom+bhupen+hazarika).",
+      "intro": "The Brahmaputra basin is home to a remarkable variety of birds. Most of the frames in this album were made at IIT Guwahati, where I spent three days for the ISME conference.\n\nThe 700-acre campus on the north bank of the river is full of lush greenery, lively lakes and an amazing biodiversity. Between sessions there was always something to watch: a kingfisher waiting over the water, jacanas stepping across the weeds, orioles flashing gold through the trees.\n\nThe album is named after an Assamese song sung by Manisha Hazarika, written (and originally sung) by Dr. Bhupen Hazarika.\n\nThe song is deeply philosophical, centred on a bird singing before the dawn has even broken. The poet asks why the birds are singing when the world is still dark. It is a fusion of hope in a world of darkness.",
       "cover": "assets/buku/DSC_2396.JPG",
       "items": [
         {
@@ -556,6 +556,10 @@
         {
           "src": "assets/buku/DSC_2321.JPG",
           "caption": "Rose-ringed parakeet in a bare tree"
+        },
+        {
+          "src": "assets/buku/DSC_2336.JPG",
+          "caption": "Common myna on a bare branch, a pale moon rising behind"
         },
         {
           "src": "assets/buku/DSC_2344.JPG",
@@ -595,9 +599,10 @@
         }
       ],
       "song": {
-        "youtube": "Q3b0NOhk9OU",
-        "start": 30,
-        "label": "Listen to Buku Hom Hom Kore"
+        "youtube": "cBAsn59j3n4",
+        "start": 15,
+        "label": "Listen to Pravati Pokhiya Kiya Gaye",
+        "credit": "Manisha Hazarika · Dr. Bhupen Hazarika"
       }
     },
     {
